@@ -27,6 +27,9 @@
   --accent: #7cb5dc; --accent-soft: #1d3446; --good: #6cc492; --warn: #e2ad57; --bad: #ef8a83;
   --ill-paper: #e9e4d8; --ill-sky: #cfdde4; --ill-ground: #bdb5a5;
   --sym-ink: #e5eaee; --sym-paper: #f3f1ea; color-scheme: dark }
+/* the family bar (assets/tdt) follows the dark theme of this page */
+:root[data-theme="dark"] .tdt-familybar { --tdt-panel: var(--sheet); --tdt-line: var(--line); --tdt-muted: var(--muted); --tdt-ink: var(--ink); --tdt-subtle: var(--line-2); --tdt-accent: var(--accent); --tdt-accent-hover: var(--accent-ink, var(--accent)); --tdt-selected: var(--accent-soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tdt-familybar { --tdt-panel: var(--sheet); --tdt-line: var(--line); --tdt-muted: var(--muted); --tdt-ink: var(--ink); --tdt-subtle: var(--line-2); --tdt-accent: var(--accent); --tdt-accent-hover: var(--accent-ink, var(--accent)); --tdt-selected: var(--accent-soft); } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }

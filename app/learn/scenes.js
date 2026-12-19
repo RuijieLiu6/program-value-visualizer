@@ -204,7 +204,7 @@ const fsr = (opts = {}) => {
     path('M83 196V203M211 196V204M248 184V191', 'none', C.ink, 1).replace('/>', ' stroke-dasharray="2 3"/>') +
     floors +
     path('M277 28V214M271 28H287M271 214H287M277 51H283M277 69H283M277 87H283M277 105H283M277 123H283M277 141H283M277 159H283M277 177H283M277 195H283', 'none', C.ink, 1.5) +
-    `<text x="294" y="125" font-family="sans-serif" font-size="14" ${paint(C.ink)}>x9</text>`, opts);
+    `<text x="294" y="125" font-family="inherit" font-size="14" ${paint(C.ink)}>x9</text>`, opts);
 };
 
 const leverage = (opts = {}) => frame('leverage', 'A tiny coin pushes the long end of a seesaw down and sends a big pile of coins high into the air.',

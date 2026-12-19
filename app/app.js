@@ -1551,4 +1551,18 @@ function decorateButtons(root = document) {
     if (name) b.insertAdjacentHTML('afterbegin', uiIcon(name));
   }
 }
+// The section's labels stay 12 px on screen: when the drawing is scaled down to fit its panel, the text is scaled back up
+// by the same factor (the --sec-k variable, read by "#section text" in index.html). 19 Dec 2026.
+{
+  const svg = document.getElementById('section');
+  if (svg && 'ResizeObserver' in window) {
+    const fit = () => {
+      const vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+      if (!vb || !vb.width || !vb.height || !r.width || !r.height) return;
+      svg.style.setProperty('--sec-k', Math.max(1, 1 / Math.min(r.width / vb.width, r.height / vb.height)).toFixed(3));
+    };
+    new ResizeObserver(fit).observe(svg);
+    new MutationObserver(fit).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+  }
+}
 boot();
