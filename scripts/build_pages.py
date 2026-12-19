@@ -1,8 +1,10 @@
 """Build a static copy for GitHub Pages (or any static host) in _site/.
 
-index.html and money-book.html are written for claude.ai, which wraps a page in a <!doctype html>
-skeleton. This adds the same skeleton (as scripts/serve_local.py does) and points the
-Tower Money Book link at the bundled money-book.html. Ask AI stays hidden outside claude.ai.
+index.html and money-book.html are whole pages since the Toolkit family look (they begin with a doctype
+and load assets/tdt). They are copied as they are; a page without a doctype (the earlier form, written
+for claude.ai, which wraps a page in a <!doctype html> skeleton) still gets that skeleton here, as in
+scripts/serve_local.py. The Tower Money Book link is pointed at the bundled money-book.html.
+Ask AI stays hidden outside claude.ai.
 
 Usage: python3 scripts/build_pages.py
 """
@@ -19,8 +21,10 @@ if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir()
 for page in ("index.html", "money-book.html"):
-    (OUT / page).write_text(HEAD + (ROOT / page).read_text(encoding="utf-8") + "</body></html>", encoding="utf-8")
-for d in ("app", "core", "catalogue", "basemap", "packs", "briefs"):
+    text = (ROOT / page).read_text(encoding="utf-8")
+    whole = text.lstrip()[:9].lower() == "<!doctype"
+    (OUT / page).write_text(text if whole else HEAD + text + "</body></html>", encoding="utf-8")
+for d in ("app", "assets", "core", "catalogue", "basemap", "packs", "briefs"):
     shutil.copytree(ROOT / d, OUT / d, ignore=shutil.ignore_patterns(".DS_Store"))
 app = OUT / "app" / "app.js"
 src = app.read_text(encoding="utf-8")

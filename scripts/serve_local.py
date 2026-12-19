@@ -1,8 +1,8 @@
 """Serve Program Value Visualizer locally.
 
-index.html and money-book.html are written for claude.ai, which wraps a page in a <!doctype html>
-skeleton when it publishes it. This server adds the same skeleton so the page
-also runs in standards mode on your own computer.
+index.html and money-book.html are whole pages since the Toolkit family look and are served as they are.
+A page without a doctype (the earlier form, written for claude.ai, which wraps a page in a
+<!doctype html> skeleton when it publishes it) still gets that skeleton here, so it runs in standards mode.
 
 Usage: python3 scripts/serve_local.py [port]   then open http://localhost:8020/
 """
@@ -24,7 +24,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         page = self.path.split("?")[0]
         pages = {"/": "index.html", "/index.html": "index.html", "/money-book.html": "money-book.html"}
         if page in pages:
-            body = (HEAD + (ROOT / pages[page]).read_text(encoding="utf-8") + "</body></html>").encode("utf-8")
+            text = (ROOT / pages[page]).read_text(encoding="utf-8")
+            whole = text.lstrip()[:9].lower() == "<!doctype"
+            body = (text if whole else HEAD + text + "</body></html>").encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
