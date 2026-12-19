@@ -355,11 +355,11 @@ const STORY_CSS = `
 .tmb-pic svg{display:block;width:100%;height:auto;border-radius:4px}
 .tmb-body{display:flex;flex-direction:column;gap:10px;min-width:0;max-width:66ch}
 .tmb-body p{margin:0;line-height:1.6}
-.tmb-kicker{font:500 11px/1 var(--mono,monospace)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5d6973)}
+.tmb-kicker{font:500 12px/1 var(--mono,monospace)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5d6973)}
 .tmb .tmb-body h2{font:600 clamp(22px,3vw,30px)/1.15 var(--tmb-serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
 .tmb-isym{display:inline-block;vertical-align:-4px;margin-right:2px;line-height:0}
 .tmb-try{border:1px solid var(--line,#d5dad7);border-radius:var(--radius,6px);padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:var(--sheet,#fff)}
-.tmb-try-h{font:600 11px/1 var(--mono,monospace)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1f5f8b)}
+.tmb-try-h{font:600 12px/1 var(--mono,monospace)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#1f5f8b)}
 .tmb-design{font-size:14px;padding-left:12px;border-left:3px solid var(--sym-coin,#f0c13b)}
 .tmb-tool{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:10px 12px;border-left:3px solid var(--accent,#1f5f8b);background:var(--accent-soft,#e2edf5);border-radius:4px}
 .tmb-tool > span{line-height:0;flex:none}
@@ -376,7 +376,7 @@ const STORY_CSS = `
 .tmb-floor{display:flex;align-items:center;gap:8px;text-align:left;border:0;border-left:6px solid var(--fc);background:color-mix(in srgb,var(--fc) 18%,var(--sheet,#fff));padding:6px 10px;border-radius:3px;font-size:13px;color:inherit}
 .tmb-floor:hover{background:color-mix(in srgb,var(--fc) 30%,var(--sheet,#fff))}
 .tmb-floor > span{line-height:0}
-.tmb-fl-n{font:500 11px var(--mono,monospace)!important;color:var(--muted,#5d6973);min-width:16px;line-height:1!important}
+.tmb-fl-n{font:500 12px var(--mono,monospace)!important;color:var(--muted,#5d6973);min-width:16px;line-height:1!important}
 .tmb-quiz{display:flex;flex-direction:column;gap:6px}
 .tmb-quiz-row{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;gap:8px;align-items:center;font-size:13.5px}
 .tmb-mark{line-height:0}

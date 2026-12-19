@@ -712,8 +712,8 @@ function renderSens() {
     s += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end">${esc(t.label)}</text>`;
     s += `<rect x="${xs(t.low)}" y="${y + 3}" width="${Math.max(1, xs(base) - xs(t.low))}" height="18" fill="var(--bad)" opacity=".8"/>`;
     s += `<rect x="${xs(base)}" y="${y + 3}" width="${Math.max(1, xs(t.high) - xs(base))}" height="18" fill="var(--good)" opacity=".8"/>`;
-    s += `<text x="${xs(t.low) - 4}" y="${y + 16}" text-anchor="end" style="font-size:10px;fill:var(--muted)">${esc(M(t.low, 0))}</text>`;
-    s += `<text x="${xs(t.high) + 4}" y="${y + 16}" style="font-size:10px;fill:var(--muted)">${esc(M(t.high, 0))}</text>`;
+    s += `<text x="${xs(t.low) - 4}" y="${y + 16}" text-anchor="end" style="font-size:12px;fill:var(--muted)">${esc(M(t.low, 0))}</text>`;
+    s += `<text x="${xs(t.high) + 4}" y="${y + 16}" style="font-size:12px;fill:var(--muted)">${esc(M(t.high, 0))}</text>`;
   });
   s += `<text x="${(padL + W - padR) / 2}" y="${H - 6}" text-anchor="middle" style="fill:var(--muted)">Residual land value after CAC</text>`;
   put($('#tab-sens'), 

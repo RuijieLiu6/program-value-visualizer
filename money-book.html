@@ -1,17 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" class="tdt">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tower Money Book</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap">
+<link rel="stylesheet" href="assets/tdt/tdt-theme.css">
+<script src="assets/tdt/tdt-family.js" data-tool="value" defer></script>
 <style>
 /* Layout: an illustrated guide set like a newspaper feature: masthead, edition switch (Designer or Starter), symbol key, then chapters with an illustration beside short text and one thing to try. Same tokens as Program Value Visualizer, plus an editorial serif for headlines and the illustration palette. */
 :root {
-  --paper: #f3f4f1; --sheet: #ffffff; --ink: #1d2730; --muted: #5d6973; --line: #d5dad7; --line-2: #e7eaec;
-  --accent: #1f5f8b; --accent-soft: #e2edf5; --good: #2f7d4f; --warn: #a86a12; --bad: #b23b3b;
-  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --book-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --body: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --radius: 6px;
+  /* light theme = the Tower Design Toolkit family tokens (assets/tdt/tdt-theme.css) */
+  --paper: var(--tdt-canvas); --sheet: var(--tdt-panel); --ink: var(--tdt-ink); --muted: var(--tdt-muted); --line: var(--tdt-line); --line-2: #e6e9ef;
+  --accent: var(--tdt-accent); --accent-soft: var(--tdt-selected); --good: var(--tdt-success); --warn: var(--tdt-warning); --bad: var(--tdt-error);
+  --display: var(--tdt-font); --book-serif: var(--tdt-font); --body: var(--tdt-font); --mono: var(--tdt-font);
+  --radius: var(--tdt-radius-control);
   --ill-paper: #f6f3ec; --ill-ink: #1d2730; --ill-sky: #dce8ee; --ill-ground: #c9c2b3; --ill-shade: #9aa7b1;
   --sym-ink: #1d2730; --sym-paper: #fbfaf6;
 }
@@ -30,7 +32,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
 .page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 26px; }
 .mast { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 36px; align-items: end; border-bottom: 3px double var(--ink); padding-bottom: 22px; }
-.mast .eyebrow { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.mast .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 .mast h1 { font: 600 clamp(40px, 7vw, 76px)/.95 var(--book-serif); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 .mast .dek { font: 500 clamp(17px, 2vw, 21px)/1.4 var(--book-serif); margin: 14px 0 0; max-width: 34ch; }
 .mast .lede { margin: 0; max-width: 60ch; }
@@ -38,7 +40,7 @@ body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body);
 .mast figure { margin: 0; }
 .mast figure svg { display: block; width: 100%; height: auto; border-radius: 4px; }
 .coin-rule { font: 500 12px/1.5 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
-.foot { font: 500 11px/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; letter-spacing: .02em; }
+.foot { font: 500 12px/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; letter-spacing: .02em; }
 a { color: var(--accent); }
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 1px solid var(--line); background: var(--sheet); border-radius: var(--radius); padding: 6px 11px; }
@@ -47,6 +49,13 @@ button.primary { background: var(--accent); color: var(--sheet); border-color: v
 button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 select { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 8px; min-width: 0; }
 input[type=range] { accent-color: var(--accent); }
+/* Toolkit family look */
+html.tdt body { background: var(--paper); color: var(--ink); margin: 0; }
+.mast .eyebrow { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.mast h1 { font-weight: 600; letter-spacing: -.02em; }
+button { border-radius: var(--radius); font-weight: 500; }
+button:hover:not(:disabled) { border-color: #778294; }
+select { border-color: #778294; }
 @media (max-width: 760px) { .mast { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
